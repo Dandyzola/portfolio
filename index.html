@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dandy Zola | Web3 Ambassador & Community Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#07090f;
+  --bg2:#0c1018;
+  --bg3:#111620;
+  --accent:#3b82f6;
+  --accent2:#60a5fa;
+  --teal:#22d3ee;
+  --text:#e2e8f0;
+  --muted:#64748b;
+  --border:rgba(59,130,246,0.15);
+  --card:rgba(255,255,255,0.03);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+
+/* BG FX */
+.orb1{position:fixed;width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(59,130,246,0.07) 0%,transparent 70%);
+  top:-200px;right:-250px;pointer-events:none;z-index:0}
+.orb2{position:fixed;width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(34,211,238,0.05) 0%,transparent 70%);
+  bottom:-150px;left:-150px;pointer-events:none;z-index:0}
+.grid-bg{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(59,130,246,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(59,130,246,0.03) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:1.2rem 2.5rem;
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:0.5px solid var(--border);
+  background:rgba(7,9,15,0.85);backdrop-filter:blur(16px);
+}
+.nav-logo{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;
+  color:var(--text);letter-spacing:-0.02em;
+}
+.nav-logo span{color:var(--accent2);}
+.nav-links{display:flex;gap:2.5rem}
+.nav-links a{
+  font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--accent2)}
+.hire-btn{
+  font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;
+  background:transparent;color:var(--accent2);
+  border:0.5px solid var(--accent);
+  padding:0.5rem 1.3rem;border-radius:4px;cursor:pointer;
+  font-family:'DM Sans',sans-serif;transition:all 0.2s;text-decoration:none;
+}
+.hire-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:8rem 2.5rem 5rem;
+  position:relative;z-index:1;
+  max-width:1200px;margin:0 auto;
+}
+.hero-inner{display:grid;grid-template-columns:1fr auto;gap:5rem;align-items:center;width:100%}
+.avail-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--teal);border:0.5px solid rgba(34,211,238,0.3);
+  padding:0.35rem 0.9rem;border-radius:2px;margin-bottom:1.75rem;
+}
+.pulse{width:6px;height:6px;background:var(--teal);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.8)}}
+h1{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(3rem,6vw,5rem);line-height:1;
+  letter-spacing:-0.04em;margin-bottom:0.4rem;
+}
+h1 .last{
+  -webkit-text-stroke:1.5px var(--accent2);
+  color:transparent;
+  display:block;
+}
+.subtitle{
+  font-size:0.9rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--accent2);margin-bottom:1.5rem;font-weight:300;
+}
+.hero-desc{
+  font-size:1rem;color:var(--muted);line-height:1.8;
+  max-width:520px;margin-bottom:2.5rem;
+}
+.tag-row{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:2.5rem}
+.tag{
+  font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;
+  background:rgba(59,130,246,0.08);color:var(--accent2);
+  border:0.5px solid rgba(59,130,246,0.2);
+  padding:0.3rem 0.8rem;border-radius:2px;
+}
+.cta-row{display:flex;gap:1.25rem;align-items:center}
+.btn-primary{
+  font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;
+  background:var(--accent);color:#fff;font-weight:500;
+  padding:0.8rem 2rem;border-radius:4px;text-decoration:none;
+  transition:all 0.2s;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;
+}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-1px)}
+.btn-outline{
+  font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;transition:color 0.2s;
+}
+.btn-outline:hover{color:var(--text)}
+.stats-row{display:flex;gap:2.5rem;margin-top:3rem;padding-top:2rem;border-top:0.5px solid var(--border)}
+.stat-num{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--accent2)}
+.stat-label{font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+
+/* AVATAR */
+.avatar-wrap{position:relative}
+.avatar-box{
+  width:280px;height:340px;
+  border:0.5px solid var(--border);border-radius:8px;
+  background:var(--bg2);overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.avatar-box img{width:100%;height:100%;object-fit:cover}
+.avatar-initials{
+  font-family:'Syne',sans-serif;font-size:4rem;font-weight:800;
+  color:var(--accent2);opacity:0.3;
+}
+.avatar-box::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(7,9,15,0.6) 0%,transparent 50%);
+}
+.corner{position:absolute;width:20px;height:20px;border-color:var(--accent2);border-style:solid}
+.tl{top:-8px;left:-8px;border-width:1.5px 0 0 1.5px}
+.tr{top:-8px;right:-8px;border-width:1.5px 1.5px 0 0}
+.bl{bottom:-8px;left:-8px;border-width:0 0 1.5px 1.5px}
+.br{bottom:-8px;right:-8px;border-width:0 1.5px 1.5px 0}
+
+/* DIVIDER */
+hr.div{border:none;border-top:0.5px solid var(--border);max-width:1200px;margin:0 auto}
+
+/* SECTIONS */
+section{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:5rem 2.5rem}
+.sec-label{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent2);margin-bottom:0.75rem}
+.sec-title{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;letter-spacing:-0.03em;margin-bottom:3rem}
+
+/* EXPERIENCE */
+.exp-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2rem}
+.exp-group h3{
+  font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--accent);border-bottom:0.5px solid var(--border);
+  padding-bottom:0.75rem;margin-bottom:1.25rem;
+}
+.exp-item{
+  display:flex;gap:1rem;align-items:flex-start;
+  padding:0.75rem 0;border-bottom:0.5px solid rgba(255,255,255,0.04);
+}
+.exp-item:last-child{border-bottom:none}
+.exp-year{
+  font-size:0.68rem;letter-spacing:0.05em;color:var(--accent2);
+  white-space:nowrap;min-width:72px;font-weight:500;
+  padding-top:2px;
+}
+.exp-name{font-size:0.88rem;font-weight:500;line-height:1.4}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
+.skill-card{
+  background:var(--card);border:0.5px solid var(--border);
+  border-radius:6px;padding:1.25rem;
+  transition:border-color 0.2s,background 0.2s;
+}
+.skill-card:hover{border-color:rgba(59,130,246,0.3);background:rgba(59,130,246,0.05)}
+.skill-icon{font-size:1.3rem;margin-bottom:0.75rem}
+.skill-name{font-size:0.88rem;font-weight:500;margin-bottom:0.6rem}
+.skill-bar-bg{height:2px;background:rgba(255,255,255,0.06);border-radius:1px}
+.skill-bar{height:2px;border-radius:1px;background:linear-gradient(90deg,var(--accent),var(--teal))}
+
+/* LANG */
+.lang-row{display:flex;gap:2rem;flex-wrap:wrap}
+.lang-card{
+  background:var(--card);border:0.5px solid var(--border);
+  border-radius:6px;padding:1.25rem 2rem;
+  display:flex;align-items:center;gap:1.25rem;
+}
+.lang-name{font-size:0.95rem;font-weight:500;min-width:90px}
+.lang-dots{display:flex;gap:5px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.dot.empty{background:rgba(255,255,255,0.1)}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.contact-card{
+  background:var(--card);border:0.5px solid var(--border);
+  border-radius:8px;padding:1.5rem;
+  display:flex;align-items:center;gap:1rem;
+  text-decoration:none;color:var(--text);
+  transition:all 0.2s;
+}
+.contact-card:hover{border-color:rgba(59,130,246,0.3);background:rgba(59,130,246,0.05);transform:translateY(-2px)}
+.contact-icon{
+  width:40px;height:40px;border-radius:6px;
+  background:rgba(59,130,246,0.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;
+}
+.contact-label{font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.contact-val{font-size:0.85rem;font-weight:500}
+
+/* FOOTER */
+footer{
+  position:relative;z-index:1;
+  border-top:0.5px solid var(--border);
+  text-align:center;padding:2rem;
+  font-size:0.75rem;color:var(--muted);
+}
+
+@media(max-width:768px){
+  .hero-inner{grid-template-columns:1fr}
+  .avatar-wrap{display:none}
+  .exp-cols{grid-template-columns:1fr}
+  .nav-links{display:none}
+  nav{padding:1rem 1.25rem}
+  section{padding:4rem 1.25rem}
+  .hero{padding:7rem 1.25rem 4rem}
+}
+</style>
+</head>
+<body>
+
+<div class="orb1"></div>
+<div class="orb2"></div>
+<div class="grid-bg"></div>
+
+<nav>
+  <div class="nav-logo">Dandy<span>Zola</span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="mailto:dandyzola19@gmail.com" class="hire-btn">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="avail-badge"><span class="pulse"></span>Open to opportunities</div>
+      <h1>DANDY<span class="last">ZOLA</span></h1>
+      <p class="subtitle">Web3 Ambassador &amp; Community Manager</p>
+      <p class="hero-desc">5+ years of experience in blockchain, Web3, and crypto. Skilled in community engagement, strategic communication, and relationship building. Founder of <strong>Crypto Aspire Indonesia</strong>.</p>
+      <div class="tag-row">
+        <span class="tag">Community Manager</span>
+        <span class="tag">Ambassador</span>
+        <span class="tag">Moderator</span>
+        <span class="tag">KOL Management</span>
+        <span class="tag">Web3</span>
+      </div>
+      <div class="cta-row">
+        <a href="#contact" class="btn-primary">Get in Touch</a>
+        <a href="#experience" class="btn-outline">View Experience →</a>
+      </div>
+      <div class="stats-row">
+        <div>
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Years Exp</div>
+        </div>
+        <div>
+          <div class="stat-num">60K+</div>
+          <div class="stat-label">Members Managed</div>
+        </div>
+        <div>
+          <div class="stat-num">20+</div>
+          <div class="stat-label">Projects Contributed</div>
+        </div>
+      </div>
+    </div>
+    <div class="avatar-wrap">
+      <div class="avatar-box">
+        <!-- Ganti src di bawah dengan path foto kamu -->
+        <div class="avatar-initials">DZ</div>
+        <div class="corner tl"></div>
+        <div class="corner tr"></div>
+        <div class="corner bl"></div>
+        <div class="corner br"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="div"/>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-label">Career</div>
+  <div class="sec-title">Experience</div>
+  <div class="exp-cols">
+
+    <div class="exp-group">
+      <h3>Ambassador</h3>
+      <div class="exp-item">
+        <span class="exp-year">2021 – 2025</span>
+        <span class="exp-name">Seedify Fund</span>
+      </div>
+      <div class="exp-item">
+        <span class="exp-year">2022 – 2023</span>
+        <span class="exp-name">5ireChain</span>
+      </div>
+      <div class="exp-item">
+        <span class="exp-year">2020 – 2022</span>
+        <span class="exp-name">Fio Protocol</span>
+      </div>
+    </div>
+
+    <div class="exp-group">
+      <h3>Community Manager</h3>
+      <div class="exp-item">
+        <span class="exp-year">2023 – 2024</span>
+        <span class="exp-name">Solidus AITech</span>
+      </div>
+      <div class="exp-item">
+        <span class="exp-year">2024</span>
+        <span class="exp-name">HyperGPT</span>
+      </div>
+      <div class="exp-item">
+        <span class="exp-year">2023 – 2024</span>
+        <span class="exp-name">Cross The Ages</span>
+      </div>
+      <div class="exp-item">
+        <span class="exp-year">2019 – 2022</span>
+        <span class="exp-name">IoTeX</span>
+      </div>
+      <div class="exp-item">
+        <span class="exp-year">2021 – 2022</span>
+        <span class="exp-name">Woo Network</span>
+      </div>
+      <div class="exp-item">
+        <span class="exp-year">2020 – 2022</span>
+        <span class="exp-name">Cocos-Bxc</span>
+      </div>
+      <div class="exp-item">
+        <span class="exp-year">2021 – 2022</span>
+        <span class="exp-name">88 Mph App</span>
+      </div>
+      <div class="exp-item">
+        <span class="exp-year">2020 – 2021</span>
+        <span class="exp-name">Trias</span>
+      </div>
+      <div class="exp-item">
+        <span class="exp-year">2021 – 2022</span>
+        <span class="exp-name">Mdex</span>
+      </div>
+      <div class="exp-item">
+        <span class="exp-year">2023 – 2024</span>
+        <span class="exp-name">Kira Network</span>
+      </div>
+    </div>
+
+    <div class="exp-group">
+      <h3>Moderator</h3>
+      <div class="exp-item">
+        <span class="exp-year">2020 – 2021</span>
+        <span class="exp-name">Bitget Exchange</span>
+      </div>
+      <div class="exp-item">
+        <span class="exp-year">2019 – 2020</span>
+        <span class="exp-name">Zipmex Exchange</span>
+      </div>
+      <div class="exp-item">
+        <span class="exp-year">2021 – 2022</span>
+        <span class="exp-name">FmFw Exchange</span>
+      </div>
+      <div class="exp-item">
+        <span class="exp-year">2020 – 2021</span>
+        <span class="exp-name">Hoo Exchange</span>
+      </div>
+      <div class="exp-item">
+        <span class="exp-year">2021 – 2022</span>
+        <span class="exp-name">Formation FI</span>
+      </div>
+      <div class="exp-item">
+        <span class="exp-year">2020 – 2021</span>
+        <span class="exp-name">Pbank Exchange</span>
+      </div>
+      <div class="exp-item">
+        <span class="exp-year">2019 – 2020</span>
+        <span class="exp-name">DogData</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="div"/>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-label">Expertise</div>
+  <div class="sec-title">Skills</div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">Community Engagement</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:95%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📅</div>
+      <div class="skill-name">Event Planning</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:85%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">✍️</div>
+      <div class="skill-name">Article Translation</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:88%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-name">Technical (Web3)</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:80%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📢</div>
+      <div class="skill-name">Digital Marketing</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:87%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🤝</div>
+      <div class="skill-name">Negotiation</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:82%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🧠</div>
+      <div class="skill-name">Critical Thinking</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:90%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">👑</div>
+      <div class="skill-name">Leadership</div>
+      <div class="skill-bar-bg"><div class="skill-bar" style="width:88%"></div></div>
+    </div>
+  </div>
+
+  <div style="margin-top:3rem">
+    <div class="sec-label">Languages</div>
+    <div style="margin-top:0.75rem" class="lang-row">
+      <div class="lang-card">
+        <div class="lang-name">English</div>
+        <div class="lang-dots">
+          <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot empty"></div>
+        </div>
+      </div>
+      <div class="lang-card">
+        <div class="lang-name">Indonesian</div>
+        <div class="lang-dots">
+          <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div"/>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-label">Connect</div>
+  <div class="sec-title">Get in Touch</div>
+  <div class="contact-grid">
+    <a href="mailto:dandyzola19@gmail.com" class="contact-card">
+      <div class="contact-icon">✉</div>
+      <div>
+        <div class="contact-label">Email</div>
+        <div class="contact-val">dandyzola19@gmail.com</div>
+      </div>
+    </a>
+    <a href="https://x.com/Dzola17" target="_blank" class="contact-card">
+      <div class="contact-icon">𝕏</div>
+      <div>
+        <div class="contact-label">X / Twitter</div>
+        <div class="contact-val">@Dzola17</div>
+      </div>
+    </a>
+    <a href="https://t.me/DandySetiawan" target="_blank" class="contact-card">
+      <div class="contact-icon">✈</div>
+      <div>
+        <div class="contact-label">Telegram</div>
+        <div class="contact-val">@DandySetiawan</div>
+      </div>
+    </a>
+    <a href="tel:+6218950236250" class="contact-card">
+      <div class="contact-icon">📞</div>
+      <div>
+        <div class="contact-label">Phone</div>
+        <div class="contact-val">+621 895 0236 2507</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Dandy Zola · Web3 Ambassador &amp; Community Manager · Crypto Aspire Indonesia</p>
+</footer>
+
+</body>
+</html>
